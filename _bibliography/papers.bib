@@ -1,6 +1,20 @@
 ---
 ---
 
+@inproceedings{yu2027superspec,
+  abbr        = {ASPLOS'27},
+  bibtex_show = {true},
+  title       = {Shattering the Latency Barrier of {LLM} Serving on Superchips via Speculative Bubble Decoding},
+  author      = {Yu*, Jiahuan and Zhang*, Haoyang and Hu, Mingtao and Wang, Zheng and Zhang, Minjia},
+  booktitle   = {ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  year        = {2027},
+  note        = {To appear},
+  preview     = {superspec.png},
+  selected    = {true},
+  annotation  = {* Equal contribution},
+  abstract    = {Serving large language models (LLMs) often requires scaling across multiple GPUs to accommodate model weights, increasing deployment cost and communication overhead. Superchips provide an attractive alternative by coupling large CPU memory with GPUs through high-bandwidth C2C links, enabling weight offloading without scaling out GPUs. Yet during online decoding, CPU-to-GPU weight transfers can still exceed the computation available to hide them, repeatedly leaving GPU compute idle. We introduce SuperSpec (speculative bubble decoding), the first online LLM serving system that exploits offloading-induced GPU bubbles as free execution budgets for speculative decoding, converting otherwise wasted GPU cycles into decoding progress. SuperSpec introduces three techniques: (1) BubblePipe, a bubble-aware tri-stream pipeline that precisely places speculation inside bubbles without interfering with target execution; (2) UniWKV, a unified weight–KV memory pool that opportunistically uses idle KV capacity to pin target weights in HBM, reducing weight-transfer volume over C2C; and (3) BubbleFit, a runtime policy that constructs bubble-aligned schedules and adapts them as workloads change. Across a range of models and datasets, SuperSpec reduces inter-token latency by up to 48.3%, end-to-end latency by 46.6%, and improves throughput by 56.6% over vLLM V2 offloading augmented with speculative decoding.}
+}
+
 @inproceedings{ting2027superguard,
   abbr        = {HPCA'27},
   bibtex_show = {true},
